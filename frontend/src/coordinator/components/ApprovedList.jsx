@@ -20,8 +20,6 @@ export default function ApprovedList({ onClose, onSubmit }) {
         );
 
         const data = await res.json();
-        console.log("Approved Loaded =>", data);
-
         if (data.verified) setApproved(data.verified);
       } catch (err) {
         console.log("Error loading approved:", err);
@@ -44,7 +42,6 @@ export default function ApprovedList({ onClose, onSubmit }) {
       );
 
       const data = await res.json();
-      console.log("Removed =>", data);
 
       if (data.message) {
         setApproved((prev) => prev.filter((s) => s._id !== id));
@@ -55,42 +52,41 @@ export default function ApprovedList({ onClose, onSubmit }) {
   };
 
   return (
-    <div className="text-white">
+    <div className="text-white h-full flex flex-col">
 
-      {/* HEADER */}
+      
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-bold text-green-300">Approved List</h2>
 
+        
         <X
-          size={24}
-          className="cursor-pointer text-gray-400 hover:text-red-400"
+          size={26}
+          className="cursor-pointer text-gray-400 hover:text-red-400 z-50"
           onClick={onClose}
         />
       </div>
 
-      {/* EMPTY */}
+      
       {approved.length === 0 && (
         <p className="text-gray-400 text-sm mt-10 text-center">
           No approvals yet
         </p>
       )}
 
-      {/* APPROVED ENTRIES */}
-      <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
-
-        {approved.map((s, i) => (
+      
+      <div className="space-y-4 flex-1 overflow-y-auto pr-2">
+        {approved.map((s) => (
           <div
-            key={i}
-            className="bg-[#0c1a27]/60 p-4 rounded-lg border border-green-500/20 
+            key={s._id}
+            className="bg-[#0c1a27]/70 p-4 rounded-xl border border-green-500/20 
             flex items-center justify-between shadow-[0_0_12px_rgba(0,255,0,0.15)]"
           >
-            {/* LEFT SIDE */}
+            
             <div className="flex items-center gap-3">
               <img
                 src={s.registeredPhotoUrl}
-                className="w-12 h-12 rounded-full border border-green-500/40 shadow-md object-cover"
+                className="w-12 h-12 rounded-full border border-green-500/40 object-cover"
               />
-
               <div>
                 <h3 className="text-green-300 font-semibold">{s.fullName}</h3>
                 <p className="text-gray-400 text-sm">{s.course}</p>
@@ -98,9 +94,8 @@ export default function ApprovedList({ onClose, onSubmit }) {
               </div>
             </div>
 
-            {/* RIGHT VERIFIED BOX */}
+            
             <div className="flex flex-col items-center gap-2">
-
               <div className="w-10 h-10 rounded-xl bg-green-600/20 border border-green-500/40 flex items-center justify-center">
                 <Check size={18} className="text-green-300" />
               </div>
@@ -114,20 +109,18 @@ export default function ApprovedList({ onClose, onSubmit }) {
             </div>
           </div>
         ))}
-
       </div>
 
-      {/* SUBMIT BUTTON */}
+      
       {approved.length > 0 && (
         <button
           onClick={onSubmit}
-          className="w-full mt-5 py-3 bg-green-500 text-black font-semibold rounded-xl 
-          hover:bg-green-400 transition shadow-[0_0_15px_rgba(0,255,0,0.4)]"
+          className="w-full mt-4 py-3 bg-green-500 text-black font-semibold rounded-xl 
+          hover:bg-green-400 transition shadow-[0_0_15px_rgba(0,255,0,0.35)]"
         >
           Submit to Director
         </button>
       )}
-
     </div>
   );
 }

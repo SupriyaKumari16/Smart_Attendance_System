@@ -18,7 +18,7 @@ export default function EventSummary({ eventData }) {
 
       <ul className="space-y-3 text-sm text-gray-200">
 
-        {/* Event Name */}
+        
         <li className="flex items-start gap-3">
           <FileText className="w-5 h-5 text-cyan-300 mt-1" />
           <div>
@@ -27,7 +27,7 @@ export default function EventSummary({ eventData }) {
           </div>
         </li>
 
-        {/* Venue */}
+        
         <li className="flex items-start gap-3">
           <FileText className="w-5 h-5 text-cyan-300 mt-1" />
           <div>
@@ -36,7 +36,7 @@ export default function EventSummary({ eventData }) {
           </div>
         </li>
 
-        {/* Coordinator Name */}
+        
         <li className="flex items-start gap-3">
           <FileText className="w-5 h-5 text-cyan-300 mt-1" />
           <div>
@@ -47,7 +47,7 @@ export default function EventSummary({ eventData }) {
           </div>
         </li>
 
-        {/* Approved Students + Verified Submissions */}
+        
         <li className="mt-4 grid grid-cols-2 gap-3">
           <div className="bg-[#04131a]/50 p-3 rounded-lg text-center">
             <div className="text-xs text-gray-400">Approved Students</div>

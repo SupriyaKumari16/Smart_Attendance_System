@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Bell, Settings, LogOut, User } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import backBtn from "../../assets/back-button.png";
 
 export default function HeadNavbar() {
-
   const [director, setDirector] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchDirectorDetails();
@@ -27,10 +29,10 @@ export default function HeadNavbar() {
     }
   }
 
-  // Logout function
+  
   const handleLogout = () => {
     localStorage.removeItem("directorToken");
-    window.location.href = "/director-login";
+    window.location.href = "/dashboard/university/academic-head/login";
   };
 
   return (
@@ -39,15 +41,29 @@ export default function HeadNavbar() {
       bg-[#071426]/50 backdrop-blur-xl border-b border-cyan-500/20
       shadow-[0_0_25px_rgba(0,255,255,0.2)] rounded-xl mb-6"
     >
-      {/* LEFT TITLE */}
-      <h1 className="text-2xl font-bold text-cyan-300">
-        Academic Head Dashboard
-      </h1>
+      
+      <div className="flex items-center gap-4">
+        
+        <img
+          src={backBtn}
+          onClick={() => navigate(-1)}
+          className="
+            w-10 h-10 cursor-pointer rounded-full p-2
+            bg-[#020617]/70
+            shadow-[0_0_20px_rgba(0,255,255,0.8)]
+            hover:shadow-[0_0_35px_rgba(0,255,255,1)]
+            hover:scale-110 transition
+          "
+        />
 
-      {/* RIGHT PROFILE SECTION */}
+        <h1 className="text-2xl font-bold text-cyan-300">
+          Academic Head Dashboard
+        </h1>
+      </div>
+
+      
       <div className="flex items-center gap-6">
-
-        {/* NAME & ROLE */}
+        
         <div className="text-right">
           <p className="font-semibold text-cyan-200">
             {director?.fullName || "Loading..."}
@@ -57,18 +73,18 @@ export default function HeadNavbar() {
           </p>
         </div>
 
-        {/* PROFILE ICON */}
+        
         <div className="p-2 rounded-full bg-[#0a162e] border border-cyan-500/40">
           <User className="w-6 h-6 text-cyan-300" />
         </div>
 
-        {/* NOTIFICATION */}
+        
         <Bell className="w-6 h-6 text-cyan-300 cursor-pointer hover:text-white" />
 
-        {/* SETTINGS */}
+        
         <Settings className="w-6 h-6 text-cyan-300 cursor-pointer hover:text-white" />
 
-        {/* LOGOUT */}
+        
         <LogOut
           onClick={handleLogout}
           className="w-6 h-6 text-red-400 cursor-pointer hover:text-red-300"
@@ -77,3 +93,4 @@ export default function HeadNavbar() {
     </div>
   );
 }
+

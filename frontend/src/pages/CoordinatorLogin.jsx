@@ -6,20 +6,56 @@ import openEye from "../assets/open-eye.png";
 import closeEye from "../assets/close-eye.png";
 import backBtn from "../assets/back-button.png";
 
+
+function LoginParticles() {
+  return (
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+      {[...Array(70)].map((_, i) => {
+        const size = Math.random() * 4 + 2;
+        const color = ["rgba(0,255,255,1)", "rgba(0,160,255,1)"][
+          Math.floor(Math.random() * 2)
+        ];
+
+        return (
+          <motion.div
+            key={i}
+            className="absolute rounded-full"
+            initial={{
+              x: `${Math.random() * 100}vw`,
+              y: `${Math.random() * 100}vh`,
+            }}
+            animate={{
+              x: `${Math.random() * 100}vw`,
+              y: `${Math.random() * 100}vh`,
+            }}
+            transition={{
+              duration: 25,
+              repeat: Infinity,
+              repeatType: "mirror",
+              ease: "linear",
+            }}
+            style={{
+              width: size,
+              height: size,
+              backgroundColor: color,
+              filter: "blur(1px)",
+              boxShadow: `0 0 10px ${color}`,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
 export default function CoordinatorLogin() {
   const [showPassword, setShowPassword] = useState(false);
-
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
-  });
-
+  const [form, setForm] = useState({ email: "", password: "" });
   const navigate = useNavigate();
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  // ⭐ Backend Login API
   const handleLogin = async () => {
     if (!form.email || !form.password) {
       alert("Please fill all fields");
@@ -34,22 +70,15 @@ export default function CoordinatorLogin() {
       });
 
       const data = await res.json();
-
       if (!res.ok) {
         alert(data.message || "Login failed");
         return;
       }
 
-      // ⭐ Save token
       localStorage.setItem("token", data.token);
-
       alert("Login Successful!");
-
-      // ⭐ Navigate to Coordinator Dashboard
       navigate("/dashboard/university/coordinator/dashboard");
-
     } catch (err) {
-      console.error(err);
       alert("Server Error");
     }
   };
@@ -57,7 +86,10 @@ export default function CoordinatorLogin() {
   return (
     <div className="min-h-screen bg-[#020617] relative overflow-hidden flex items-center justify-center px-4">
 
-      {/* ⭐ BACK BUTTON */}
+      
+      <LoginParticles />
+
+      
       <motion.img
         src={backBtn}
         onClick={() => window.history.back()}
@@ -67,44 +99,14 @@ export default function CoordinatorLogin() {
         transition-all duration-300 p-2 bg-[#0a0f1f]/60 backdrop-blur-md"
       />
 
-      {/* Background Glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(110)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full"
-            animate={{ opacity: [0.2, 1, 0.2], scale: [1, 1.4, 1] }}
-            transition={{
-              duration: Math.random() * 3 + 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: Math.random() * 2,
-            }}
-            style={{
-              width: `${Math.random() * 3 + 1}px`,
-              height: `${Math.random() * 3 + 1}px`,
-              backgroundColor: "rgba(0,150,255,0.9)",
-              top: `${Math.random() * 100}%`,
-              left: `${Math.random() * 100}%`,
-              filter: "blur(0.5px)",
-            }}
-          />
-        ))}
-
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-[600px] h-[600px] bg-blue-600/30 rounded-full blur-[140px]"></div>
-        </div>
-      </div>
-
-      {/* Login Card */}
+      
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative w-full max-w-md bg-[#0a0f1f]/90 backdrop-blur-xl p-10 rounded-3xl 
+        className="relative z-10 w-full max-w-md bg-[#0a0f1f]/90 backdrop-blur-xl p-10 rounded-3xl 
         border border-white/10 shadow-[0_0_40px_rgba(0,180,255,0.4)]"
       >
-        
         <h2 className="text-3xl font-bold text-cyan-300 text-center">
           Coordinator Login Panel
         </h2>
@@ -114,8 +116,7 @@ export default function CoordinatorLogin() {
         </p>
 
         <div className="space-y-5">
-
-          {/* Email */}
+          
           <div>
             <label className="text-gray-300 text-sm">Email Address</label>
             <input
@@ -129,10 +130,9 @@ export default function CoordinatorLogin() {
             />
           </div>
 
-          {/* Password */}
+          
           <div>
             <label className="text-gray-300 text-sm">Password</label>
-
             <div className="relative">
               <input
                 type={showPassword ? "text" : "password"}
@@ -143,7 +143,6 @@ export default function CoordinatorLogin() {
                 text-white focus:outline-none focus:border-cyan-400"
                 placeholder="Password"
               />
-
               <img
                 src={showPassword ? openEye : closeEye}
                 onClick={() => setShowPassword(!showPassword)}
@@ -152,18 +151,17 @@ export default function CoordinatorLogin() {
             </div>
           </div>
 
-          {/* Role */}
+          
           <div className="flex items-center justify-between">
             <span className="px-3 py-1 bg-cyan-600/30 text-cyan-300 text-xs rounded-lg border border-cyan-500/40">
               Role: Coordinator
             </span>
-
             <span className="text-gray-400 text-xs cursor-pointer hover:text-cyan-300 transition">
               Forgot Password?
             </span>
           </div>
 
-          {/* Login Button */}
+          
           <motion.button
             whileHover={{ scale: 1.05 }}
             onClick={handleLogin}
@@ -176,7 +174,7 @@ export default function CoordinatorLogin() {
           </motion.button>
         </div>
 
-        {/* Signup Redirect */}
+       
         <div className="text-center mt-8 text-gray-400 text-sm">
           New Coordinator?{" "}
           <Link

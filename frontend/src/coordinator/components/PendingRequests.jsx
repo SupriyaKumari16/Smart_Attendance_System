@@ -82,7 +82,7 @@ export default function PendingRequests({ data = [], refresh }) {
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-              {/* STUDENT INFO */}
+              
               <div className="space-y-2">
                 <h3 className="text-cyan-300 font-semibold">Student Info</h3>
 
@@ -98,7 +98,7 @@ export default function PendingRequests({ data = [], refresh }) {
                 </p>
               </div>
 
-              {/* PHOTOS */}
+              
               <div className="flex flex-col items-center">
                 <div className="flex gap-4">
                   <img
@@ -119,7 +119,7 @@ export default function PendingRequests({ data = [], refresh }) {
                 </div>
               </div>
 
-              {/* ACTION BUTTONS */}
+              
               <div className="flex flex-col gap-4 justify-center">
                 <button
                   disabled={loading === student._id}
@@ -154,7 +154,7 @@ export default function PendingRequests({ data = [], refresh }) {
 
             </div>
 
-            {/* BOTTOM ROW */}
+            
             <div className="mt-6 border-t border-cyan-500/10 pt-4">
               <div className="grid grid-cols-3 text-sm text-gray-400">
 

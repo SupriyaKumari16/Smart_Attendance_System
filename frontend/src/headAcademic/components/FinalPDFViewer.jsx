@@ -3,7 +3,6 @@ import { Download } from "lucide-react";
 
 export default function FinalPDFViewer({ pdfUrl }) {
 
-  // 🔥 Correct full URL builder
   const fullPdfUrl = pdfUrl
     ? pdfUrl.startsWith("http")
       ? pdfUrl
@@ -31,14 +30,14 @@ export default function FinalPDFViewer({ pdfUrl }) {
           rounded-xl overflow-hidden flex items-center justify-center
         "
       >
-        {/* No PDF Yet */}
+        
         {!fullPdfUrl && (
           <p className="text-gray-400 text-sm text-center px-4">
             Final attendance PDF will appear here after coordinator submission.
           </p>
         )}
 
-        {/* Show PDF */}
+        
         {fullPdfUrl && (
           <iframe
             src={fullPdfUrl}
@@ -48,7 +47,7 @@ export default function FinalPDFViewer({ pdfUrl }) {
         )}
       </div>
 
-      {/* Download button */}
+      
       {fullPdfUrl && (
         <button
           onClick={() => window.open(fullPdfUrl, "_blank")}

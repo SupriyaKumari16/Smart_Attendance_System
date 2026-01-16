@@ -163,7 +163,7 @@ export default function EventAttendancePanel({ onStudentDetected }) {
 
   return (
     <div className="relative p-4 md:p-6">
-      {/* BG SAME */}
+      
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(60)].map((_, i) => (
           <motion.div
@@ -192,9 +192,9 @@ export default function EventAttendancePanel({ onStudentDetected }) {
         </div>
       </div>
 
-      {/* MAIN PANEL – SAME UI */}
+      
       <div className="relative z-10 bg-[#041622]/70 backdrop-blur-xl p-6 md:p-8 rounded-2xl border border-cyan-700/30 shadow-xl">
-        {/* HEADER */}
+        
         <div className="flex justify-between mb-4">
           <h1 className="text-2xl md:text-3xl font-bold text-cyan-300">
             Live Attendance Panel
@@ -208,7 +208,7 @@ export default function EventAttendancePanel({ onStudentDetected }) {
           </button>
         </div>
 
-        {/* SEARCH + FILTER + SORT UI SAME */}
+        
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4 justify-between mb-6">
           <div className="flex items-center gap-3 w-full md:w-2/3">
             <div className="flex items-center bg-[#041622] px-3 py-2 rounded-xl border border-cyan-700/20 w-full">
@@ -251,9 +251,9 @@ export default function EventAttendancePanel({ onStudentDetected }) {
           </div>
         </div>
 
-        {/* TABLE + RIGHT PANEL SAME */}
+        
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Table */}
+          
           <div className="lg:col-span-2 bg-[#041622] p-4 rounded-xl border border-cyan-700/20 shadow-xl overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -328,7 +328,7 @@ export default function EventAttendancePanel({ onStudentDetected }) {
             </table>
           </div>
 
-          {/* RIGHT QUICK VIEW (unchanged) */}
+          
           <div>
             {selectedStudent ? (
               <motion.div

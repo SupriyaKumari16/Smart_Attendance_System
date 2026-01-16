@@ -12,7 +12,7 @@ export default function VerifyOTP() {
   const [success, setSuccess] = useState(false);
 
   const inputRefs = useRef([]);
-  // TIMER LOGIC
+  
 
   useEffect(() => {
     if (timer <= 0) {
@@ -23,7 +23,7 @@ export default function VerifyOTP() {
     return () => clearInterval(t);
   }, [timer]);
 
-  // HANDLE OTP INPUT
+  
 
   const handleChange = (value, index) => {
     if (!/^[0-9]?$/.test(value)) return;
@@ -42,19 +42,19 @@ export default function VerifyOTP() {
   };
 
 
-  // VERIFY OTP
+  
 
   const verify = () => {
     if (otp.join("") === "1234") {
       setSuccess(true);
 
       setTimeout(() => {
-        // ⭐ IMPORTANT: send success state to Home page
+        
         navigate("/", {
           replace: true,
           state: { enrolled: true }
         });
-      }, 600); // Fast redirect (only 0.6 sec)
+      }, 600); 
     } else {
       alert("Invalid OTP");
     }
@@ -63,7 +63,7 @@ export default function VerifyOTP() {
   return (
     <div className="min-h-screen bg-[#020617] flex items-center justify-center px-4 relative">
 
-      {/* 🔙 BACK BUTTON */}
+    
       <motion.img
         src={backBtn}
         onClick={() => navigate("/", { replace: true })}
@@ -75,12 +75,12 @@ export default function VerifyOTP() {
                   transition-all duration-300"
       />
 
-      {/* Background Glow */}
+      
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <div className="w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[150px]"></div>
       </div>
 
-      {/* OTP CARD */}
+      
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ export default function VerifyOTP() {
           Enter the 4-digit code sent to your phone.
         </p>
 
-        {/* OTP INPUTS */}
+        
         <div className="flex justify-center gap-4 mb-8">
           {[0, 1, 2, 3].map((i) => (
             <input
@@ -113,7 +113,7 @@ export default function VerifyOTP() {
           ))}
         </div>
 
-        {/* TIMER / RESEND */}
+        
         <div className="text-center text-gray-300 mb-6">
           {canResend ? (
             <button
@@ -130,7 +130,7 @@ export default function VerifyOTP() {
           )}
         </div>
 
-        {/* VERIFY BUTTON */}
+        
         <motion.button
           whileHover={{ scale: 1.05 }}
           onClick={verify}
@@ -142,7 +142,7 @@ export default function VerifyOTP() {
           Verify OTP
         </motion.button>
 
-        {/* SUCCESS TEXT */}
+        
         {success && (
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}

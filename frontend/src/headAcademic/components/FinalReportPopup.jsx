@@ -31,7 +31,7 @@ export default function FinalReportPopup({ pdfUrl, shareUrl, onClose }) {
         "
       >
 
-        {/* TITLE */}
+        
         <h2 className="text-2xl font-bold text-cyan-300">
           Final Report Generated
         </h2>
@@ -40,7 +40,7 @@ export default function FinalReportPopup({ pdfUrl, shareUrl, onClose }) {
           Signed and verified by Academic Head
         </p>
 
-        {/* PDF PREVIEW */}
+        
         <div
           className="
             w-full h-[260px] mb-6 rounded-xl
@@ -62,7 +62,7 @@ export default function FinalReportPopup({ pdfUrl, shareUrl, onClose }) {
           )}
         </div>
 
-        {/* SHARE LINK BOX */}
+        
         <div
           className="
             p-4 rounded-xl mb-5
@@ -93,10 +93,10 @@ export default function FinalReportPopup({ pdfUrl, shareUrl, onClose }) {
           </div>
         </div>
 
-        {/* ACTION BUTTONS */}
+        
         <div className="flex justify-between mt-6">
 
-          {/* DOWNLOAD */}
+          
           <button
             onClick={handleDownload}
             className="
@@ -109,7 +109,7 @@ export default function FinalReportPopup({ pdfUrl, shareUrl, onClose }) {
             Download PDF
           </button>
 
-          {/* SEND */}
+          
           <button
             onClick={handleSend}
             className="
@@ -124,7 +124,7 @@ export default function FinalReportPopup({ pdfUrl, shareUrl, onClose }) {
 
         </div>
 
-        {/* CLOSE */}
+        
         <button
           onClick={onClose}
           className="mt-6 text-sm text-gray-400 hover:text-white"

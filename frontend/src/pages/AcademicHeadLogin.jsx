@@ -10,7 +10,7 @@ export default function AcademicHeadLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [showAccessCode, setShowAccessCode] = useState(false);
 
-  // ⭐ Login form states
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [secretCode, setSecretCode] = useState("");
@@ -18,7 +18,7 @@ export default function AcademicHeadLogin() {
 
   const navigate = useNavigate();
 
-  // ⭐ Backend Integration
+  
   const handleLogin = async () => {
     if (!email || !password || !secretCode) {
       return alert("Please fill all fields");
@@ -27,27 +27,49 @@ export default function AcademicHeadLogin() {
     setLoading(true);
 
     try {
+      
       const res = await fetch("http://localhost:5000/api/director/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email,
-          password,
-          secretCode,
-        }),
+        body: JSON.stringify({ email, password, secretCode }),
       });
 
       const data = await res.json();
       console.log("DIRECTOR LOGIN =>", data);
 
-      if (data.success) {
-        localStorage.setItem("directorToken", data.token);
-
-        alert("Login Successful 🎉");
-        navigate("/dashboard/university/academic-head/dashboard");
-      } else {
+      if (!data.success) {
         alert(data.message || "Invalid Credentials");
+        setLoading(false);
+        return;
       }
+
+      
+      localStorage.setItem("directorToken", data.token);
+
+      
+      const eventRes = await fetch(
+        "http://localhost:5000/api/director/event/latest-event",
+        {
+          headers: {
+            Authorization: `Bearer ${data.token}`,
+          },
+        }
+      );
+
+      const eventData = await eventRes.json();
+      console.log("LATEST EVENT =>", eventData);
+
+      if (!eventData.success || !eventData.event) {
+        alert("No event found for approval");
+        setLoading(false);
+        return;
+      }
+
+      const eventId = eventData.event._id;
+      localStorage.setItem("currentEventId", eventId);
+
+      
+      navigate(`/dashboard/university/academic-head/dashboard/${eventId}`);
     } catch (err) {
       console.log(err);
       alert("Server Error");
@@ -56,7 +78,7 @@ export default function AcademicHeadLogin() {
     setLoading(false);
   };
 
-  // Neon Shield Icon
+  
   const ShieldIcon = ({ className = "w-16 h-16" }) => (
     <svg
       className={className}
@@ -89,7 +111,7 @@ export default function AcademicHeadLogin() {
   return (
     <div className="min-h-screen bg-[#020617] relative overflow-hidden flex items-center justify-center px-4">
 
-      {/* BACK BUTTON */}
+      
       <motion.img
         src={backBtn}
         onClick={() => window.history.back()}
@@ -103,7 +125,7 @@ export default function AcademicHeadLogin() {
         "
       />
 
-      {/* BACKGROUND */}
+      
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(110)].map((_, i) => (
           <motion.div
@@ -132,7 +154,7 @@ export default function AcademicHeadLogin() {
         </div>
       </div>
 
-      {/* OUTER NEON BOX */}
+      
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -147,7 +169,7 @@ export default function AcademicHeadLogin() {
         }}
       >
 
-        {/* INNER PANEL */}
+        
         <div
           className="bg-[#071025]/90 rounded-2xl px-8 py-10 backdrop-blur-xl"
           style={{
@@ -159,7 +181,7 @@ export default function AcademicHeadLogin() {
           }}
         >
 
-          {/* HEADING */}
+          
           <div className="flex items-center gap-4 mb-6">
             <div
               className="p-2 rounded-full"
@@ -183,10 +205,10 @@ export default function AcademicHeadLogin() {
             </div>
           </div>
 
-          {/* FORM */}
+          
           <div className="space-y-5">
 
-            {/* EMAIL */}
+            
             <div>
               <label className="text-gray-300 text-sm mb-1 block">
                 Email Address
@@ -204,7 +226,7 @@ export default function AcademicHeadLogin() {
               />
             </div>
 
-            {/* PASSWORD */}
+            
             <div>
               <label className="text-gray-300 text-sm mb-1 block">
                 Password
@@ -229,7 +251,7 @@ export default function AcademicHeadLogin() {
               </div>
             </div>
 
-            {/* SECRET ACCESS CODE */}
+            
             <div>
               <label className="text-gray-300 text-sm mb-1 block">
                 Secret Access Code
@@ -254,7 +276,7 @@ export default function AcademicHeadLogin() {
               </div>
             </div>
 
-            {/* ROLE + FORGOT */}
+            
             <div className="flex items-center justify-between">
               <span className="
                 px-3 py-1 bg-cyan-600/30 text-cyan-300 text-xs 
@@ -267,7 +289,7 @@ export default function AcademicHeadLogin() {
               </span>
             </div>
 
-            {/* LOGIN BUTTON */}
+            
             <motion.button
               whileHover={{ scale: 1.05 }}
               disabled={loading}
@@ -285,7 +307,7 @@ export default function AcademicHeadLogin() {
             </motion.button>
           </div>
 
-          {/* FOOTER */}
+          
           <p className="text-center text-gray-400 text-sm mt-6">
             New Academic Head?{" "}
             <Link
@@ -300,4 +322,4 @@ export default function AcademicHeadLogin() {
       </motion.div>
     </div>
   );
-}
+} 

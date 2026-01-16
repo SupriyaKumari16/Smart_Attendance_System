@@ -40,7 +40,7 @@ export default function Events() {
     loadEvents();
   }, []);
 
-  // ⭐ FETCH COORDINATOR LIVE LOCATION
+  
   const fetchMyLocation = () => {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -123,7 +123,7 @@ export default function Events() {
         </button>
       </div>
 
-      {/* EVENT CARDS */}
+      
       <div className="space-y-5">
         {events.map((ev, i) => (
           <motion.div
@@ -166,7 +166,7 @@ export default function Events() {
         ))}
       </div>
 
-      {/* CREATE EVENT POPUP FORM */}
+      
       {showForm && (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[99]">
           <motion.div
@@ -215,7 +215,7 @@ export default function Events() {
                 className="w-full p-3 rounded-lg bg-[#06121f] border border-cyan-500/20 text-white outline-none"
               ></textarea>
 
-              {/* ⭐ LOCATION INPUTS */}
+              
               <div className="grid grid-cols-2 gap-4">
                 <input
                   type="text"
@@ -242,7 +242,7 @@ export default function Events() {
               </button>
             </div>
 
-            {/* Buttons */}
+            
             <div className="flex items-center justify-between mt-6">
               <button
                 onClick={() => setShowForm(false)}

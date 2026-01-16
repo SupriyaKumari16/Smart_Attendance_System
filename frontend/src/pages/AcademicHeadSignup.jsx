@@ -10,7 +10,6 @@ export default function AcademicHeadSignup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
-  // ⭐ Form States
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -64,7 +63,7 @@ export default function AcademicHeadSignup() {
   return (
     <div className="min-h-screen bg-[#020617] relative overflow-hidden flex items-center justify-center px-4">
 
-      {/* BACK BUTTON */}
+      
       <motion.img
         src={backBtn}
         onClick={() => window.history.back()}
@@ -78,7 +77,7 @@ export default function AcademicHeadSignup() {
         "
       />
 
-      {/* BACKGROUND STARS */}
+      
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(90)].map((_, i) => (
           <motion.div
@@ -103,12 +102,12 @@ export default function AcademicHeadSignup() {
         ))}
       </div>
 
-      {/* CENTER BLUE BLUR */}
+      
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-[480px] h-[480px] rounded-full blur-[140px] bg-blue-600/25"></div>
       </div>
 
-      {/* LEFT + RIGHT NEON LINES */}
+      
       <div
         className="absolute left-[50%] -translate-x-[300px] top-0 h-full w-[6px] rounded-full"
         style={{
@@ -127,7 +126,7 @@ export default function AcademicHeadSignup() {
         }}
       />
 
-      {/* OUTER BORDER BOX */}
+      
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -141,7 +140,7 @@ export default function AcademicHeadSignup() {
         }}
       >
 
-        {/* INNER PANEL */}
+        
         <div
           className="bg-[#071025]/90 rounded-2xl px-7 py-8 backdrop-blur-xl"
           style={{
@@ -151,7 +150,7 @@ export default function AcademicHeadSignup() {
           }}
         >
 
-          {/* TITLE */}
+          
           <h1 className="text-[28px] font-bold text-center text-white">
             Academic Head Registration
           </h1>
@@ -160,10 +159,10 @@ export default function AcademicHeadSignup() {
             Secure high-level access for academic approvals
           </p>
 
-          {/* FORM FIELDS */}
+          
           <div className="space-y-4">
 
-            {/* Full Name */}
+            
             <FieldIcon
               placeholder="Full Name"
               icon="👤"
@@ -171,7 +170,7 @@ export default function AcademicHeadSignup() {
               onChange={(e) => setFullName(e.target.value)}
             />
 
-            {/* Email */}
+            
             <FieldIcon
               placeholder="Email Address"
               icon="✉️"
@@ -179,7 +178,7 @@ export default function AcademicHeadSignup() {
               onChange={(e) => setEmail(e.target.value)}
             />
 
-            {/* Phone */}
+            
             <FieldIcon
               placeholder="Phone Number"
               icon="📞"
@@ -187,7 +186,7 @@ export default function AcademicHeadSignup() {
               onChange={(e) => setPhone(e.target.value)}
             />
 
-            {/* PASSWORD */}
+           
             <PasswordFieldIcon
               placeholder="Password"
               show={showPassword}
@@ -197,7 +196,7 @@ export default function AcademicHeadSignup() {
               onChange={(e) => setPassword(e.target.value)}
             />
 
-            {/* CONFIRM PASSWORD */}
+           
             <PasswordFieldIcon
               placeholder="Confirm Password"
               show={showConfirm}
@@ -207,7 +206,7 @@ export default function AcademicHeadSignup() {
               onChange={(e) => setConfirm(e.target.value)}
             />
 
-            {/* SECRET ACCESS CODE */}
+            
             <div className="relative">
               <FieldIcon
                 placeholder="Secret Access Code"
@@ -228,7 +227,7 @@ export default function AcademicHeadSignup() {
               </div>
             </div>
 
-            {/* SIGNUP BUTTON */}
+            
             <motion.button
               whileHover={{ scale: 1.05 }}
               onClick={handleSignup}
@@ -246,7 +245,7 @@ export default function AcademicHeadSignup() {
             </motion.button>
           </div>
 
-          {/* FOOTER */}
+          
           <p className="text-center text-gray-400 text-sm mt-5">
             Already have access?{" "}
             <Link
@@ -263,7 +262,7 @@ export default function AcademicHeadSignup() {
   );
 }
 
-/* ICON FIELD ELEMENT */
+
 function FieldIcon({ placeholder, icon, value, onChange }) {
   return (
     <div className="relative">
@@ -285,7 +284,7 @@ function FieldIcon({ placeholder, icon, value, onChange }) {
   );
 }
 
-/* PASSWORD FIELD ELEMENT */
+
 function PasswordFieldIcon({ placeholder, show, onToggle, icon, value, onChange }) {
   return (
     <div className="relative">

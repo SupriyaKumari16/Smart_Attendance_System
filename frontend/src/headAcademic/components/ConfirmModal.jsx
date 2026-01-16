@@ -41,14 +41,14 @@ export default function ConfirmModal({
       console.log("FINAL APPROVAL RESPONSE =>", data);
 
       if (data.success) {
-        // Update UI states
+        
         setApproved(true);
         setPdfUrl(data.finalPdfUrl);
         setFinalPdfUrl(data.finalPdfUrl);
         setShareUrl(data.finalPdfUrl);
 
-        setShowFinalPopup(true); // show final popup
-        setShowConfirm(false);   // close modal
+        setShowFinalPopup(true); 
+        setShowConfirm(false);   
       } else {
         alert(data.message || "Approval failed");
       }
@@ -59,9 +59,7 @@ export default function ConfirmModal({
     }
   };
 
-  // --------------------------
-  // ❌ REJECT HANDLER
-  // --------------------------
+ 
   const handleReject = () => {
     alert("Report rejected and sent back to Coordinator.");
     setShowConfirm(false);

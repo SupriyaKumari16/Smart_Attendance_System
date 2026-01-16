@@ -3,19 +3,9 @@ import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import backBtn from "../assets/back-button.png";
 
-/**
- * EventAttendancePanel — Interactive version
- * Features:
- *  - Real-time search by name
- *  - Filter: All / Inside / Review
- *  - Sort: Name A→Z | Score High→Low | Status (Inside first)
- *  - Dynamic row count
- *  - Selected row highlights + right-side dynamic quick view
- *  - Blob background + back button (same as login)
- */
 
 export default function EventAttendancePanel() {
-  // dummy data (kept client-side)
+  
   const initialStudents = [
     { id: 1, name: "Q-ID", course: "CSE / 2nd", lecture: "10:00 AM", faceMatch: true, status: "Inside", image: "https://i.pravatar.cc/150?img=11", score: 92 },
     { id: 2, name: "O-ID", course: "CSE / 2nd", lecture: "10:00 AM", faceMatch: true, status: "Inside", image: "https://i.pravatar.cc/150?img=12", score: 95 },
@@ -28,12 +18,12 @@ export default function EventAttendancePanel() {
   const [students] = useState(initialStudents);
   const [selectedStudent, setSelectedStudent] = useState(null);
 
-  // UI controls
+  
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("all"); // all | inside | review
-  const [sortBy, setSortBy] = useState("name"); // name | score | status
+  const [filter, setFilter] = useState("all"); 
+  const [sortBy, setSortBy] = useState("name"); 
 
-  // stats (dummy)
+  
   const stats = [
     { label: "Approved Students", value: 198 },
     { label: "Total Event Hours", value: "8 hrs" },
@@ -41,60 +31,60 @@ export default function EventAttendancePanel() {
     { label: "Location Failures", value: 3 },
   ];
 
-  // set default selected student once on mount
+  
   useEffect(() => {
     if (students.length > 0) setSelectedStudent(students[0]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, []);
 
-  // filtered + searched + sorted list (memoized)
+  
   const visibleStudents = useMemo(() => {
     let list = [...students];
 
-    // search by name (case-insensitive)
+    
     if (query.trim() !== "") {
       const q = query.trim().toLowerCase();
       list = list.filter((s) => s.name.toLowerCase().includes(q));
     }
 
-    // filter
+    
     if (filter === "inside") {
       list = list.filter((s) => s.status.toLowerCase() === "inside");
     } else if (filter === "review") {
       list = list.filter((s) => s.status.toLowerCase() === "review");
     }
 
-    // sort
+    
     if (sortBy === "name") {
       list.sort((a, b) => a.name.localeCompare(b.name));
     } else if (sortBy === "score") {
-      list.sort((a, b) => b.score - a.score); // desc
+      list.sort((a, b) => b.score - a.score); 
     } else if (sortBy === "status") {
-      // inside first then review (stable)
+      
       const order = { inside: 0, review: 1 };
       list.sort((a, b) => (order[a.status.toLowerCase()] ?? 2) - (order[b.status.toLowerCase()] ?? 2));
     }
 
-    // ensure selectedStudent remains selected if still visible
+    
     if (selectedStudent && !list.find((s) => s.id === selectedStudent.id)) {
-      // if selected is filtered out, select first visible
+      
       list.length > 0 && setSelectedStudent(list[0]);
     }
 
     return list;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, [students, query, filter, sortBy]);
 
-  // row click handler
+  
   const onRowClick = (stu) => {
     setSelectedStudent(stu);
-    // optional: scroll right panel into view or show animation (handled by framer-motion)
+    
   };
 
   return (
     <div className="min-h-screen bg-[#020617] relative overflow-hidden p-8">
 
-      {/* BACK BUTTON (same style as login) */}
+      
       <motion.img
         src={backBtn}
         onClick={() => window.history.back()}
@@ -104,7 +94,7 @@ export default function EventAttendancePanel() {
           transition-all duration-300 p-2 bg-[#0a0f1f]/60 backdrop-blur-md"
       />
 
-      {/* BLOB BACKGROUND */}
+      
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(70)].map((_, i) => (
           <motion.div
@@ -133,10 +123,10 @@ export default function EventAttendancePanel() {
         </div>
       </div>
 
-      {/* MAIN CONTAINER */}
+      
       <div className="max-w-6xl mx-auto relative z-10">
 
-        {/* HEADER */}
+        
         <div className="flex items-center justify-between mb-6 gap-4">
           <h1 className="text-3xl md:text-4xl font-bold text-cyan-300 drop-shadow-[0_0_12px_rgba(0,200,255,0.5)]">
             Event Attendance Panel
@@ -151,7 +141,7 @@ export default function EventAttendancePanel() {
               </div>
             </div>
 
-            {/* row count */}
+            
             <div className="text-sm text-slate-300 bg-[#041622] px-3 py-2 rounded-lg border border-cyan-700/10">
               <span className="text-cyan-300 font-semibold">{visibleStudents.length}</span>
               <span className="ml-2 text-slate-400">students shown</span>
@@ -159,7 +149,7 @@ export default function EventAttendancePanel() {
           </div>
         </div>
 
-        {/* STATS (small) */}
+        
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
           {stats.map((it, idx) => (
             <motion.div key={idx} whileHover={{ scale: 1.02 }} className="bg-[#041622] p-4 rounded-lg border border-cyan-700/20">
@@ -169,7 +159,7 @@ export default function EventAttendancePanel() {
           ))}
         </div>
 
-        {/* Controls: Search / Filter / Sort */}
+        
         <div className="flex flex-col md:flex-row items-start md:items-center gap-4 justify-between mb-6">
           {/* Left: search + filter */}
           <div className="flex items-center gap-3 w-full md:w-2/3">
@@ -190,7 +180,7 @@ export default function EventAttendancePanel() {
               )}
             </div>
 
-            {/* filter buttons */}
+            
             <div className="flex gap-2">
               <button
                 onClick={() => setFilter("all")}
@@ -213,7 +203,7 @@ export default function EventAttendancePanel() {
             </div>
           </div>
 
-          {/* Right: sort */}
+          
           <div className="flex items-center gap-3 w-full md:w-auto">
             <label className="text-sm text-slate-300">Sort</label>
             <select
@@ -228,9 +218,9 @@ export default function EventAttendancePanel() {
           </div>
         </div>
 
-        {/* MAIN GRID: table + right quick view */}
+        
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* LEFT: Table (span 2) */}
+          
           <div className="lg:col-span-2 bg-[#041622] p-4 rounded-xl border border-cyan-700/20 shadow-xl">
 
             <div className="overflow-x-auto">
@@ -291,7 +281,7 @@ export default function EventAttendancePanel() {
             <div className="mt-4 text-center text-sm text-cyan-300">Help / Support</div>
           </div>
 
-          {/* RIGHT: Dynamic Quick View */}
+          
           <div>
             {selectedStudent ? (
               <motion.div
