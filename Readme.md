@@ -1,185 +1,273 @@
-# 🔐 AuthenTrack – Smart Attendance & Approval System
+# 🔐 AuthenTrack -- Smart Attendance & Approval System
 
-AuthenTrack is a **full-stack smart attendance management system** that automates student attendance verification using **face recognition**, generates **verified PDFs**, and supports **multi-level approval with digital signatures**.
+AuthenTrack is a **full-stack smart attendance management system** that
+automates student attendance verification using **face recognition**,
+generates **verified PDFs**, and supports **multi-level approval with
+digital signatures**.
 
-This project solves real-world problems of fake attendance, manual verification, and paper-based approval workflows.
+The system eliminates fake attendance, reduces manual verification, and
+replaces traditional paper-based approval workflows with a **secure
+digital process**.
 
----
+------------------------------------------------------------------------
 
-## 🚀 Features
+# 🚀 Features
 
-### 👨‍🎓 Student Module
-- Event registration
-- Face capture & attendance marking
-- Live attendance verification
-- Secure submission with timestamp & location
+## 👨‍🎓 Student Module
 
-### 🧑‍💼 Coordinator Module
-- Create & manage events
-- Review live attendance
-- Approve verified students
-- Generate **Verified Attendance PDF**
-- Send report to Academic Head
+-   Event registration
+-   Face capture for attendance
+-   Secure attendance submission
+-   Live attendance verification
+-   Timestamp and location recording
+-   View attendance status
 
-### 🧑‍🏫 Academic Head (Director) Module
-- View latest event automatically
-- Review coordinator-generated PDF
-- Draw or upload **digital signature**
-- **Final approval**
-- Generate **Final Signed PDF (Merged)**
-- Share or download final report
+------------------------------------------------------------------------
 
-### 🔐 Security & Authentication
-- JWT-based authentication
-- Role-based authorization (Student / Coordinator / Director)
-- Secure API access
-- Protected routes on frontend & backend
+## 🧑‍💼 Coordinator Module
 
-### 🧠 Advanced Highlights
-- Digital signature capture using Canvas
-- PDF generation using PDFKit
-- Final PDF merging using pdf-lib
-- Cloudinary integration for image storage
-- MongoDB relational referencing
-- Fully responsive UI (Mobile + Desktop)
+-   Create and manage events
+-   Monitor student attendance
+-   Verify and approve students
+-   Generate **Verified Attendance PDF**
+-   Send verified report to Academic Head
 
----
+------------------------------------------------------------------------
 
-## 🧠 Smart Workflow
+## 🧑‍🏫 Academic Head / Director Module
 
-Student → Face Verification → Coordinator Approval → PDF Generation
-→ Director Signature → Final Signed PDF → Archive
+-   View latest verified event automatically
+-   Review coordinator generated PDF
+-   Add **digital signature**
+-   Final approval of attendance report
+-   Generate **Final Signed PDF**
+-   Download or share final report
 
----
+------------------------------------------------------------------------
 
-## 🛠 Tech Stack
+# 🔐 Security & Authentication
 
-### Frontend
-- React.js
-- Tailwind CSS
-- Framer Motion
-- Lucide Icons
-- HTML5 Canvas (Digital Signature)
-- Fetch API
+-   JWT based authentication
+-   Role-based access control
+-   Secure API routes
+-   Protected frontend routes
+-   Secure data communication
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB + Mongoose
-- JWT Authentication
-- PDFKit (Coordinator PDF)
-- pdf-lib (PDF merge + signature embedding)
-- Multer
-- Cloudinary (Signature & image storage)
+### Supported Roles
 
----
+-   Student\
+-   Coordinator\
+-   Director
 
-## 📂 Project Structure
+------------------------------------------------------------------------
 
-AuthenTrack/
-│
-├── backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   ├── public/
-│   │   ├── director_pdfs/
-│   │   └── final_signed_pdfs/
-│   ├── server.js
-│
-├── frontend/
-│   ├── components/
-│   ├── pages/
-│   ├── assets/
-│   ├── App.jsx
-│   └── main.jsx
-│
-└── README.md
+# 🧠 Smart Workflow
 
+Student registers for event\
+↓\
+Face verification marks attendance\
+↓\
+Coordinator reviews attendance\
+↓\
+Coordinator generates verified report\
+↓\
+Director reviews report\
+↓\
+Director adds digital signature\
+↓\
+Final signed report generated and stored
 
-### ⚙️ Installation & Setup
+------------------------------------------------------------------------
 
-1️⃣ Clone Repository
+# 🛠 Tech Stack
 
-- git clone https://github.com/your-username/AuthenTrack.git
-- cd AuthenTrack
+## Frontend
 
-2️⃣ Backend Setup
+-   React.js
+-   Tailwind CSS
+-   Framer Motion
+-   Lucide Icons
+-   HTML5 Canvas (Digital Signature)
+-   Fetch API
 
-- cd backend
-- npm install
+## Backend
 
-### Create .env file:
+-   Node.js
+-   Express.js
+-   MongoDB
+-   Mongoose
+-   JWT Authentication
+-   Multer
 
-- PORT=5000
-- MONGO_URI=your_mongodb_url
-- JWT_SECRET=your_secret
-- CLOUDINARY_NAME=xxx
-- CLOUDINARY_API_KEY=xxx
-- CLOUDINARY_API_SECRET=xxx
+## File & Image Handling
 
-### Run backend:
-- nodemon server.js
+-   Cloudinary (Image storage)
+-   PDFKit (PDF generation)
+-   pdf-lib (PDF merging & signature embedding)
 
-3️⃣ Frontend Setup
+------------------------------------------------------------------------
 
-- cd frontend
-- npm install
-- npm run dev
+# 📂 Project Structure
 
-### Frontend runs on:
-- http://localhost:5173
+    AuthenTrack/
+    │
+    ├── backend/
+    │   ├── controllers/
+    │   ├── models/
+    │   ├── routes/
+    │   ├── middleware/
+    │   ├── public/
+    │   │   ├── director_pdfs/
+    │   │   └── final_signed_pdfs/
+    │   ├── server.js
+    │
+    ├── frontend/
+    │   ├── components/
+    │   ├── pages/
+    │   ├── assets/
+    │   ├── App.jsx
+    │   └── main.jsx
+    │
+    └── README.md
 
+------------------------------------------------------------------------
 
-### 📄 PDF Workflow Explained
+# ⚙️ Installation & Setup
 
-1️⃣ Coordinator verifies students
-2️⃣ Coordinator generates Verified Attendance PDF
-3️⃣ Director reviews PDF
-4️⃣ Director adds digital signature
-5️⃣ System merges PDF + signature
-6️⃣ Final signed PDF stored & shared
+## 1️⃣ Clone Repository
 
-- ✔ No data tampering
-- ✔ Full audit trail
+``` bash
+git clone https://github.com/your-username/AuthenTrack.git
+cd AuthenTrack
+```
 
+------------------------------------------------------------------------
 
-### 🧪 Tested Scenarios
+# Backend Setup
 
-- Multiple event handling
-- Deleted event recovery
-- Invalid event protection
-- Signature upload validation
-- PDF merge accuracy
-- Role-based access testing
+## 2️⃣ Install Dependencies
 
+``` bash
+cd backend
+npm install
+```
 
-### 📌 Use Cases
+------------------------------------------------------------------------
 
-- Colleges & Universities
-- Event attendance management
-- Academic audits
-- Official attendance certification
+## 3️⃣ Create `.env` file
 
+    PORT=5000
+    MONGO_URI=your_mongodb_url
+    JWT_SECRET=your_secret
+    CLOUDINARY_NAME=your_cloudinary_name
+    CLOUDINARY_API_KEY=your_api_key
+    CLOUDINARY_API_SECRET=your_api_secret
 
-### 🏆 Project Status
+------------------------------------------------------------------------
 
-✅ Fully Integrated
-✅ Production-ready
+## 4️⃣ Run Backend Server
+
+``` bash
+nodemon server.js
+```
+
+Backend runs on:
+
+    http://localhost:5000
+
+------------------------------------------------------------------------
+
+# Frontend Setup
+
+## 5️⃣ Install Dependencies
+
+``` bash
+cd frontend
+npm install
+```
+
+------------------------------------------------------------------------
+
+## 6️⃣ Run Frontend
+
+``` bash
+npm run dev
+```
+
+Frontend runs on:
+
+    http://localhost:5173
+
+------------------------------------------------------------------------
+
+# 📄 PDF Workflow
+
+1.  Coordinator verifies students\
+2.  Verified attendance PDF generated\
+3.  Director reviews the report\
+4.  Director adds digital signature\
+5.  System merges signature with report\
+6.  Final signed PDF generated and stored
+
+### Benefits
+
+✔ Prevents data tampering\
+✔ Digital approval workflow\
+✔ Full audit trail\
+✔ Secure document generation
+
+------------------------------------------------------------------------
+
+# 📱 UI Highlights
+
+-   Responsive UI for **mobile and desktop**
+-   Smooth animations using **Framer Motion**
+-   Interactive **digital signature canvas**
+-   Clean dashboard design
+-   Role-based dashboards
+-   Secure protected routes
+
+------------------------------------------------------------------------
+
+# 🧪 Tested Scenarios
+
+-   Multiple event handling
+-   Invalid event protection
+-   Role based access testing
+-   Signature upload validation
+-   PDF generation accuracy
+-   Final PDF merge testing
+
+------------------------------------------------------------------------
+
+# 📌 Use Cases
+
+-   College attendance management
+-   Event participation verification
+-   Academic audits
+-   Official attendance certification
+-   Digital approval workflows
+
+------------------------------------------------------------------------
+
+# 🏆 Project Status
+
+✅ Fully Integrated\
+✅ Production Ready\
 🚀 Scalable Architecture
 
+------------------------------------------------------------------------
 
-## 👨‍💻 Development Team
+# 👨‍💻 Developer
 
-This project was collaboratively developed by:
+**Supriya Kumari**\
+Frontend Developer
 
-- **Yash** – MERN Stack Developer | App Developer | AI/ML Enthusiast
-- **Anshi** – Machine Learning | Python | Deep Learning (TensorFlow/PyTorch) | Computer Vision
-- **Supriya** – Expertise in frontend development | Enthusiastic AI/ML 
-- **Shreya** – Python | Django
+------------------------------------------------------------------------
 
+# ⭐ Final Note
 
-### ⭐ Final Note
-
-- “This project was built after debugging countless errors, refining workflows, and ensuring real-world usability. Every feature reflects a practical problem solved with code.”
+This project was built to solve real-world problems in attendance
+verification and approval workflows.\
+AuthenTrack replaces traditional paper-based attendance systems with a
+**secure and automated digital solution**.
